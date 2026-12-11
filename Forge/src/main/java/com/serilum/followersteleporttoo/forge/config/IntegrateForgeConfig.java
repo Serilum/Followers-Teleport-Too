@@ -1,6 +1,6 @@
 package com.serilum.followersteleporttoo.forge.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.followersteleporttoo.util.Reference;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.fml.ModLoadingContext;

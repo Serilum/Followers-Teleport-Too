@@ -1,8 +1,8 @@
 package com.serilum.followersteleporttoo;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveEntityEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveEntityEvents;
 import com.serilum.followersteleporttoo.events.TeleportEvent;
 import com.serilum.followersteleporttoo.util.Reference;
 import net.fabricmc.api.ModInitializer;

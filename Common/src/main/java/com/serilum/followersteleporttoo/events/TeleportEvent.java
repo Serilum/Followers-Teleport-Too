@@ -1,6 +1,6 @@
 package com.serilum.followersteleporttoo.events;
 
-import com.natamus.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
 import com.serilum.followersteleporttoo.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
