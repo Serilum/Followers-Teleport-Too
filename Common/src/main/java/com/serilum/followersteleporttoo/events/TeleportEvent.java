@@ -1,9 +1,9 @@
 package com.serilum.followersteleporttoo.events;
 
 import com.natamus.collective.functions.ConfigFunctions;
+import com.natamus.collective.functions.PetFunctions;
 import com.serilum.followersteleporttoo.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,9 +11,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -53,17 +53,15 @@ public class TeleportEvent {
 				continue;
 			}
 
-			if (mob instanceof TamableAnimal) {
-				if (!isFollowingOwner((TamableAnimal)mob, player, entityTypeKey.getNamespace())) {
-					continue;
-				}
-			}
-			else if (mob instanceof Allay) {
+			if (mob instanceof Allay) {
 				if (!ConfigHandler.allaysTeleportToo || !isLikedBy((Allay)mob, player)) {
 					continue;
 				}
 			}
-			else {
+			else if (mob instanceof AbstractHorse) {
+				continue;
+			}
+			else if (!PetFunctions.isPetOf(mob, player) || !PetFunctions.isFollowingOwner(mob)) {
 				continue;
 			}
 
@@ -71,40 +69,6 @@ public class TeleportEvent {
 		}
 
 		followersAwaitingOwner.put(player.getUUID(), followers);
-	}
-
-	private static boolean isFollowingOwner(TamableAnimal ta, ServerPlayer player, String namespace) {
-		if (!ta.isTame() || !ta.isOwnedBy(player)) {
-			return false;
-		}
-
-		if (ta.isInSittingPose() || ta.isOrderedToSit()) {
-			return false;
-		}
-
-		if (namespace.equals("alexsmobs") || namespace.equals("alexscaves")) {
-			return isSetToFollow(ta, namespace);
-		}
-		return true;
-	}
-
-	private static boolean isSetToFollow(TamableAnimal ta, String namespace) {
-		int followCommand = 1;
-		if (namespace.equals("alexscaves")) {
-			followCommand = 2;
-		}
-
-		CompoundTag entityData = ta.saveWithoutId(new CompoundTag());
-
-		for (String key : entityData.getAllKeys()) {
-			if (key.endsWith("Sitting") && entityData.getBoolean(key)) {
-				return false;
-			}
-			if (key.endsWith("Command") && entityData.getInt(key) != followCommand) {
-				return false;
-			}
-		}
-		return true;
 	}
 
 	private static boolean isLikedBy(Allay allay, ServerPlayer player) {
